@@ -1,4 +1,4 @@
-export type Status = 'pending' | 'processing' | 'done' | 'error';
+export type Status = 'pending' | 'processing' | 'done' | 'error' | 'skipped';
 
 export type SaveTo = 'original' | 'custom'
 

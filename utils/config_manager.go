@@ -14,8 +14,9 @@ const (
 )
 
 type Preference struct {
-	SaveTo SaveToType  `json:"save_to"`
-	Path   string       `json:"path"`
+	SaveTo     SaveToType `json:"save_to"`
+	Path       string     `json:"path"`
+	MaxWorkers int        `json:"max_workers"` // Maximum concurrent workers for file processing
 }
 
 type ConfigManager struct {
@@ -41,8 +42,9 @@ func NewConfigManager(filename string) (*ConfigManager, error) {
 	// if not exist, create it with default value
 	if _, err := os.Stat(filePath); os.IsNotExist(err) {
 		defaultConfig := &Preference{
-			SaveTo: Original,
-			Path:   "",
+			SaveTo:     Original,
+			Path:       "",
+			MaxWorkers: 3, // Default to 3 workers (good for HDD)
 		}
 		configManager.Save(defaultConfig)
 	}
